@@ -10,9 +10,9 @@ index.html
 styles.css
 script.js
 trailer.mp4
-downloads/
-  ProjectAlpha-mac.zip       (placeholder)
-  ProjectAlpha-windows.zip   (placeholder)
+downloads/                   (local only, see below, not committed to git)
+  ProjectAlpha-mac.zip
+  ProjectAlpha-windows.zip
 images/
   favicon.svg
   og-image.svg
@@ -25,18 +25,23 @@ Everything about downloads lives in one object at the top of `script.js`:
 
 ```js
 const DOWNLOADS = {
-  mac:     { label: "Mac",     url: "downloads/ProjectAlpha-mac.zip",     version: "1.0.0", size: "TBD" },
-  windows: { label: "Windows", url: "downloads/ProjectAlpha-windows.zip", version: "1.0.0", size: "TBD" }
+  mac:     { label: "Mac",     url: "https://github.com/shreetheman2011/projectAlphaSite/releases/download/v1.0.0/ProjectAlpha-mac.zip",     version: "1.0.0", size: "823 MB" },
+  windows: { label: "Windows", url: "https://github.com/shreetheman2011/projectAlphaSite/releases/download/v1.0.0/ProjectAlpha-windows.zip", version: "1.0.0", size: "832 MB" }
 };
 ```
 
-To ship a real build:
+The actual build zips aren't committed to this repo (they're each 800+ MB,
+well past GitHub's 100 MB per-file limit for regular commits). They're
+attached as assets on the `v1.0.0` GitHub Release instead, and `.gitignore`
+keeps `downloads/*.zip` from ever being tracked locally.
 
-1. Replace `downloads/ProjectAlpha-mac.zip` and `downloads/ProjectAlpha-windows.zip`
-   with your actual packaged builds (keep the same filenames, or update `url`
-   below to point wherever you're hosting them, such as a CDN or a GitHub
-   Release asset, including a full `https://` URL if it's off-site).
-2. Update `version` and `size` for each platform (e.g. `"1.1.0"`, `"142 MB"`).
+To ship a new build:
+
+1. Create a new GitHub Release (or edit the existing one) and attach the
+   updated `.zip` files as release assets. Releases support assets up to
+   2 GB each, well clear of these file sizes.
+2. Update each `url` above to point at the new release's asset links, and
+   update `version` and `size` for each platform (e.g. `"1.1.0"`, `"142 MB"`).
    These show up as the small text under the download button and don't
    affect anything else.
 

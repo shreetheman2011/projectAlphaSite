@@ -5,8 +5,8 @@
    =================================================================== */
 
 const DOWNLOADS = {
-  mac:     { label: "Mac",     url: "downloads/ProjectAlpha-mac.zip",     version: "1.0.0", size: "TBD" },
-  windows: { label: "Windows", url: "downloads/ProjectAlpha-windows.zip", version: "1.0.0", size: "TBD" }
+  mac:     { label: "Mac",     url: "https://github.com/shreetheman2011/projectAlphaSite/releases/download/v1.0.0/ProjectAlpha-mac.zip",     version: "1.0.0", size: "823 MB" },
+  windows: { label: "Windows", url: "https://github.com/shreetheman2011/projectAlphaSite/releases/download/v1.0.0/ProjectAlpha-windows.zip", version: "1.0.0", size: "832 MB" }
 };
 
 /**
